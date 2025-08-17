@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Buton Oyunu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden; /* Sayfanın alta inmesini engeller */
+    }
+    body {
+      min-height: 100vh;
+      height: 100vh;
+      width: 100vw;
+      background: url('arkaplan.jpg') no-repeat center center;
+      background-size: cover;
+      background-position: center center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      position: relative;
+    }
+    h1 {
+      margin-top: 32px;
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    img {
+      max-width: 90vw;
+      max-height: 35vh;
+      height: auto;
+      display: block;
+      margin: 0 auto 0 auto;
+    }
+    .button-container {
+      position: absolute;
+      bottom: 120px; /* Butonları yukarı aldık */
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      padding: 18px 36px;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 0;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    #redBtn { background-color: red; color: white; }
+    #greenBtn { background-color: green; color: white; }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.1rem; }
+      img { max-width: 95vw; max-height: 30vh; }
+      .button-container { bottom: 90px; gap: 12px; }
+      button { padding: 14px 24px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+<h1>yarın buluşalımmı?</h1>
+<div id="message" style="font-size:1.2rem; color:#222; text-align:center; margin-bottom:12px;"></div>
+<img src="mutlu.jpg" alt="resimbulundı">
+  <div class="button-container" id="btnContainer">
+    <button id="redBtn">hayırrr</button>
+    <button id="greenBtn">EVET</button>
+  </div>
+
+  <script>
+    let greenBtn = document.getElementById("greenBtn");
+    let redBtn = document.getElementById("redBtn");
+    let messageDiv = document.getElementById("message");
+    let btnContainer = document.getElementById("btnContainer");
+    let hayirCount = 0;
+
+    const messages = [
+      "Emin misin?",
+      "Bence evet demelisin!",
+      "Bak bu son soruşlarım...",
+      "SEN KAFAYI YEMİŞSİN!",
+      "Bir daha sormayacağım!"
+    ];
+
+    redBtn.addEventListener("click", () => {
+      hayirCount++;
+      if (hayirCount <= messages.length) {
+        messageDiv.textContent = messages[hayirCount - 1];
+      }
+      if (hayirCount === 6) {
+        // Sadece EVET butonunu göster
+        redBtn.style.display = "none";
+        messageDiv.textContent = "";
+      }
+      let currentSize = parseInt(window.getComputedStyle(greenBtn).fontSize);
+      greenBtn.style.fontSize = (currentSize + 10) + "px";
+      greenBtn.style.padding = (currentSize + 20) + "px";
+    });
+
+    greenBtn.addEventListener("click", () => {
+      alert("Yeşil seçildi!");
+    });
+  </script>
+
+</body>
+</html>
